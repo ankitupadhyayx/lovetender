@@ -1,0 +1,26 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Raw duplicate audio copies (curated copies live in public/audio/)
+1st Tum Ho Toh*.mp3
+2nd Arz Kiya Hai*.m4a
+3rd Apna Bana Le*.m4a
+
+# Earlier personal drafts & reference notes (kept local)
+aashi-new-year-v4.html
+refernce from ahrdik side.md
