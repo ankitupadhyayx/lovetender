@@ -9,7 +9,10 @@ export default function Page1Beginning({ onStartJourney }) {
   const { isPlaying, togglePlay } = useAudio();
 
   return (
-    <div className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#29252A] text-[#FFF8F0]">
+    <div
+      data-music-mode="ambience"
+      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#29252A] text-[#FFF8F0]"
+    >
       {/* Full-screen responsive twilight metro platform image (portrait on mobile, landscape on desktop) */}
       <div className="absolute inset-0">
         <motion.div
@@ -176,7 +179,7 @@ export default function Page1Beginning({ onStartJourney }) {
       </div>
 
       {/* Bottom Whisper */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 pb-6 text-[11px] tracking-[0.16em] text-[#FFF8F0]/65 uppercase sm:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 pb-20 text-[11px] tracking-[0.16em] text-[#FFF8F0]/65 uppercase sm:px-8 sm:pb-8">
         <span>Koi jaldi nahi · Aaraam se padho</span>
         <span>5 Shaant Stops</span>
       </div>

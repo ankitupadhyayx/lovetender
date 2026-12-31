@@ -34,6 +34,7 @@ export default function Page2LittleThings() {
       {/* Editorial Narrative Grid: Observations + Parallax Train Window */}
       <section
         ref={parallaxRef}
+        data-music-mode="reading"
         aria-label="Anshika ke baare mein chhoti baatein"
         className="grid gap-10 lg:grid-cols-12 lg:gap-12"
       >
@@ -173,6 +174,7 @@ export default function Page2LittleThings() {
 
       {/* Interactive Flip Polaroids Gallery (Real Unsplash + Personal Placeholders) */}
       <section
+        data-music-mode="ambience"
         aria-labelledby="keepsakes-heading"
         className="mt-16 border-t border-[#D8BC91]/40 pt-14 sm:mt-20"
       >

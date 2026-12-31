@@ -41,27 +41,6 @@ export const STATIONS = [
   },
 ];
 
-export const AUDIO_TRACKS = [
-  {
-    id: 'tum-ho-toh',
-    title: 'Tum Ho Toh',
-    subtitle: 'Shaam ka halka sa mood',
-    src: '/audio/tum-ho-toh.mp3',
-  },
-  {
-    id: 'arz-kiya-hai',
-    title: 'Arz Kiya Hai',
-    subtitle: 'Anuv Jain · Sukoon bhari shaam',
-    src: '/audio/arz-kiya-hai.m4a',
-  },
-  {
-    id: 'apna-bana-le',
-    title: 'Apna Bana Le',
-    subtitle: 'Dil ko chhoone wali dhun',
-    src: '/audio/apna-bana-le.m4a',
-  },
-];
-
 export const OBSERVATIONS = [
   {
     id: 'smile',

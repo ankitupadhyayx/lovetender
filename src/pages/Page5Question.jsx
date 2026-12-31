@@ -41,7 +41,10 @@ export default function Page5Question() {
   return (
     <div className="min-h-screen bg-[#FFF8F0]">
       {/* Dusk / Sunset Park Atmospheric Hero Banner (responsive Unsplash mobile + desktop) */}
-      <section className="relative flex min-h-[58vh] items-end overflow-hidden bg-[#29252A] pt-28 pb-20 text-[#FFF8F0] sm:min-h-[64vh] sm:pb-24">
+      <section
+        data-music-mode="ambience"
+        className="relative flex min-h-[58vh] items-end overflow-hidden bg-[#29252A] pt-28 pb-20 text-[#FFF8F0] sm:min-h-[64vh] sm:pb-24"
+      >
         <motion.div
           initial={prefersReduced ? false : { scale: 1.05 }}
           animate={{ scale: 1 }}
@@ -99,7 +102,10 @@ export default function Page5Question() {
       </section>
 
       {/* Main Confession & Thoughtful Reflection Section */}
-      <div className="relative z-20 mx-auto -mt-10 max-w-3xl px-5 pb-20 sm:px-8 sm:pb-28">
+      <div
+        data-music-mode="confession"
+        className="relative z-20 mx-auto -mt-10 max-w-3xl px-5 pb-20 sm:px-8 sm:pb-28"
+      >
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}

@@ -98,7 +98,7 @@ export default function Page3Shayari() {
       </div>
 
       {/* Interactive Poetry Cards Grid */}
-      <motion.div layout className="grid gap-7 md:grid-cols-2">
+      <motion.div layout data-music-mode="poetry" className="grid gap-7 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {filteredCards.map((card, index) => {
             const noteOpen = Boolean(expandedNotes[card.id]);
@@ -222,6 +222,7 @@ export default function Page3Shayari() {
 
       {/* Featured Centerpiece: Hardik Ki Apni Shayari */}
       <motion.section
+        data-music-mode="poetry"
         aria-labelledby="hardik-kavita-heading"
         initial={prefersReduced ? false : { opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}

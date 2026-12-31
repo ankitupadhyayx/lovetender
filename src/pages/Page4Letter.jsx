@@ -86,6 +86,7 @@ export default function Page4Letter() {
             /* Tactile Wax-Sealed Cotton Envelope */
             <motion.div
               key="envelope-view"
+              data-music-mode="ambience"
               initial={prefersReduced ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReduced ? false : { opacity: 0, y: -18, scale: 0.98 }}
@@ -166,6 +167,7 @@ export default function Page4Letter() {
             /* Unfolded Cotton Paper Letter */
             <motion.article
               key="open-letter"
+              data-music-mode="reading"
               initial={prefersReduced ? false : { opacity: 0, y: 40, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={prefersReduced ? false : { opacity: 0, y: 20 }}

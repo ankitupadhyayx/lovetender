@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, Menu, Music, Pause, Play, Stamp, TrainFront, Volume2, X } from 'lucide-react';
+import { Menu, Music, Stamp, TrainFront, X } from 'lucide-react';
 import { STATIONS } from '../../data/journeyData';
 import { useAudio } from '../../context/AudioContext';
 import { useJourney } from '../../context/JourneyContext';
@@ -10,17 +10,13 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const isPlatformHero = pathname === '/';
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [trackMenuOpen, setTrackMenuOpen] = useState(false);
-  const trackMenuRef = useRef(null);
 
   const {
-    tracks,
     currentTrack,
-    activeTrackIndex,
     isPlaying,
     usingAmbientFallback,
-    togglePlay,
-    selectTrack,
+    playerExpanded,
+    setPlayerExpanded,
   } = useAudio();
 
   const { visitedIds, setPassportOpen, markStationVisited } = useJourney();
@@ -34,21 +30,10 @@ export default function Navbar() {
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    setTrackMenuOpen(false);
     if (currentStation?.id) {
       markStationVisited(currentStation.id);
     }
   }, [pathname, currentStation?.id, markStationVisited]);
-
-  useEffect(() => {
-    const handleOutside = (e) => {
-      if (trackMenuRef.current && !trackMenuRef.current.contains(e.target)) {
-        setTrackMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
-  }, []);
 
   return (
     <header
@@ -123,7 +108,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right Controls: Stamps, Music & Mobile Menu */}
+        {/* Right Controls: Stamps, Unified Player Trigger & Mobile Menu */}
         <div className="flex items-center gap-2">
           {/* Pocket Passport Stamps Trigger */}
           <button
@@ -142,107 +127,30 @@ export default function Navbar() {
             </span>
           </button>
 
-          {/* Audio Player Widget */}
-          <div className="relative" ref={trackMenuRef}>
-            <div
-              className={`flex items-center rounded-full border p-0.5 transition-colors ${
-                isPlatformHero
-                  ? 'border-[#D8BC91]/40 bg-[#29252A]/60 text-[#FFF8F0]'
-                  : 'border-[#D8BC91]/60 bg-[#FFFDF9] text-[#29252A] shadow-xs'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={togglePlay}
-                aria-pressed={isPlaying}
-                aria-label={isPlaying ? 'Background music roko' : 'Background music chalao'}
-                className="flex min-h-9 items-center gap-2 rounded-full px-3 py-1 text-xs font-medium transition-colors hover:opacity-80"
-              >
-                {isPlaying ? (
-                  <span className="flex items-end gap-0.5 h-3" aria-hidden="true">
-                    <span className="w-0.5 bg-[#D9A5A5] animate-[pulse_0.9s_ease-in-out_infinite] h-3 rounded-full" />
-                    <span className="w-0.5 bg-[#D8BC91] animate-[pulse_0.65s_ease-in-out_infinite] h-2 rounded-full" />
-                    <span className="w-0.5 bg-[#D9A5A5] animate-[pulse_1.1s_ease-in-out_infinite] h-2.5 rounded-full" />
-                  </span>
-                ) : (
-                  <Music className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
-                )}
-                <span className="hidden sm:inline">
-                  {isPlaying
-                    ? usingAmbientFallback
-                      ? 'Dhun On'
-                      : currentTrack.title
-                    : 'Gaane'}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setTrackMenuOpen((o) => !o)}
-                aria-expanded={trackMenuOpen}
-                aria-label="Gaana chuno"
-                className={`flex h-8 w-7 items-center justify-center rounded-full border-l transition-colors ${
-                  isPlatformHero
-                    ? 'border-[#D8BC91]/25 hover:bg-[#FFF8F0]/10'
-                    : 'border-[#D8BC91]/35 hover:bg-[#F7EFE5]'
-                }`}
-              >
-                <ChevronDown className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
-              </button>
-            </div>
-
-            <AnimatePresence>
-              {trackMenuOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                  transition={{ duration: 0.18 }}
-                  className="absolute right-0 mt-2 w-64 rounded-2xl border border-[#D8BC91]/55 bg-[#FFFDF9] p-2.5 text-[#29252A] shadow-xl"
-                >
-                  <div className="mb-1.5 flex items-center justify-between px-2 pt-1">
-                    <span className="text-[10px] font-semibold tracking-[0.18em] text-[#6A5D63] uppercase">
-                      Gaana Chuno
-                    </span>
-                    <Volume2 className="h-3.5 w-3.5 text-[#632D3B]/70" aria-hidden="true" />
-                  </div>
-                  <div className="space-y-1">
-                    {tracks.map((track, idx) => {
-                      const selected = idx === activeTrackIndex;
-                      return (
-                        <button
-                          key={track.id}
-                          type="button"
-                          onClick={() => {
-                            selectTrack(idx);
-                            setTrackMenuOpen(false);
-                          }}
-                          className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left transition-colors ${
-                            selected
-                              ? 'bg-[#632D3B]/10 text-[#632D3B]'
-                              : 'hover:bg-[#F7EFE5]'
-                          }`}
-                        >
-                          <div>
-                            <div className="text-xs font-semibold">{track.title}</div>
-                            <div className="text-[11px] text-[#6A5D63]">{track.subtitle}</div>
-                          </div>
-                          {selected && isPlaying ? (
-                            <Pause className="h-3.5 w-3.5 text-[#632D3B]" aria-hidden="true" />
-                          ) : (
-                            <Play className="h-3.5 w-3.5 text-[#6A5D63]" aria-hidden="true" />
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="mt-2 border-t border-[#D8BC91]/30 px-2 pt-2 text-[10px] leading-relaxed text-[#6A5D63]">
-                    Bilkul optional hai — jab mann kare tabhi play karna.
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+          {/* Subtle Music Sync Pill (opens FloatingMusicPlayer) */}
+          <button
+            type="button"
+            onClick={() => setPlayerExpanded(!playerExpanded)}
+            aria-expanded={playerExpanded}
+            aria-label="Adaptive music player kholo"
+            className={`hidden min-h-9 items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium transition-colors sm:inline-flex ${
+              isPlatformHero
+                ? 'border-[#D8BC91]/40 bg-[#29252A]/60 text-[#FFF8F0] hover:border-[#D8BC91]'
+                : 'border-[#D8BC91]/60 bg-[#FFFDF9] text-[#29252A] shadow-xs hover:bg-[#F7EFE5]'
+            }`}
+          >
+            <Music
+              className={`h-3.5 w-3.5 ${isPlaying ? 'text-[#D8BC91]' : 'opacity-75'}`}
+              aria-hidden="true"
+            />
+            <span className="max-w-[100px] truncate">
+              {isPlaying
+                ? usingAmbientFallback
+                  ? 'Dhun On'
+                  : currentTrack.title
+                : 'Music'}
+            </span>
+          </button>
 
           {/* Mobile Drawer Toggle */}
           <button

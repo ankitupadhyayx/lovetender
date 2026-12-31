@@ -18,7 +18,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-[#D8BC91]/40 bg-[#FFF8F0] text-[#29252A]">
-      <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+      <div className="mx-auto max-w-5xl px-5 pt-12 pb-28 sm:px-8 sm:pt-16 sm:pb-24">
         {/* Previous / Next Station Links */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#D8BC91]/30 pb-8">
           {prevStation ? (
