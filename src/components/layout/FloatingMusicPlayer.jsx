@@ -226,7 +226,7 @@ export default function FloatingMusicPlayer() {
         style={{ x: dragX, y: dragY }}
         onDragStart={() => setDragging(true)}
         onDragEnd={handleDragEnd}
-        className={`fixed bottom-3 left-3 z-[60] max-w-[calc(100vw-24px)] sm:bottom-6 sm:left-6 ${
+        className={`fixed bottom-14 left-3 z-[60] max-w-[calc(100vw-24px)] sm:bottom-6 sm:left-6 ${
           dragging ? 'cursor-grabbing' : ''
         }`}
       >

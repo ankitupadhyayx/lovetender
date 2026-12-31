@@ -7,15 +7,22 @@ export const MAX_MESSAGE_LENGTH = 1000;
 const THROTTLE_COOLDOWN_MS = 15000;
 const LAST_SENT_KEY = 'a_little_journey_last_answer_ts';
 
+function sanitizeEnvValue(value) {
+  return String(value || '')
+    .trim()
+    .replace(/^['"]+|['"]+$/g, '')
+    .trim();
+}
+
 function isMissingOrPlaceholder(value) {
-  const clean = String(value || '').trim();
+  const clean = sanitizeEnvValue(value);
   return !clean || /^YOUR_ACTUAL_|^your_.*_here$/i.test(clean);
 }
 
 export function getEmailJsConfig() {
-  const serviceId = (import.meta.env.VITE_EMAILJS_SERVICE_ID || '').trim();
-  const templateId = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '').trim();
-  const publicKey = (import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '').trim();
+  const serviceId = sanitizeEnvValue(import.meta.env.VITE_EMAILJS_SERVICE_ID);
+  const templateId = sanitizeEnvValue(import.meta.env.VITE_EMAILJS_TEMPLATE_ID);
+  const publicKey = sanitizeEnvValue(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
 
   const missingKeys = [];
   if (isMissingOrPlaceholder(serviceId)) missingKeys.push('VITE_EMAILJS_SERVICE_ID');
@@ -134,8 +141,14 @@ export async function sendAnswerNotification({ answer, message = '', honeypot = 
       };
     }
 
+    if (import.meta.env.DEV) {
+      console.warn('EmailJS send rejected:', response?.status, response?.text);
+    }
     return { ok: false, reason: 'SEND_FAILED', status: response?.status };
-  } catch {
-    return { ok: false, reason: 'SEND_FAILED' };
+  } catch (err) {
+    if (import.meta.env.DEV) {
+      console.warn('EmailJS send error:', err?.status, err?.text || err?.message);
+    }
+    return { ok: false, reason: 'SEND_FAILED', status: err?.status };
   }
 }
