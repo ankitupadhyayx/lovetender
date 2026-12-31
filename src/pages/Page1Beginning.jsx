@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Headphones, Ticket } from 'lucide-react';
+import { ArrowRight, Headphones } from 'lucide-react';
 import { useAudio } from '../context/AudioContext';
 import ResponsivePhoto from '../components/ui/ResponsivePhoto';
+import RailwayTicket from '../components/ui/RailwayTicket';
 import { UNSPLASH_MEDIA } from '../data/unsplashMedia';
 
 export default function Page1Beginning({ onStartJourney }) {
@@ -117,73 +118,14 @@ export default function Page1Beginning({ onStartJourney }) {
             </motion.div>
           </div>
 
-          {/* Right Column: Interactive Metro Boarding Pass Card */}
+          {/* Right Column: Authentic Railway-Inspired Romantic Journey Ticket */}
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 26, rotate: 1 }}
-            animate={{ opacity: 1, y: 0, rotate: -1 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 26, rotate: 1.2 }}
+            animate={{ opacity: 1, y: 0, rotate: -1.4 }}
             transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
-            <button
-              type="button"
-              onClick={onStartJourney}
-              data-cursor="interactive"
-              aria-label="Safar shuru karne ke liye boarding pass par tap karo"
-              className="group relative block w-full text-left transition-transform duration-500 hover:-translate-y-1.5 hover:rotate-0 focus-visible:outline-none"
-            >
-              <div className="paper-texture relative overflow-hidden rounded-2xl border border-[#D8BC91]/75 p-5 text-[#29252A] shadow-2xl sm:p-7">
-                {/* Side ticket notches */}
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1/2 -left-3 h-6 w-6 -translate-y-1/2 rounded-full bg-[#29252A]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1/2 -right-3 h-6 w-6 -translate-y-1/2 rounded-full bg-[#29252A]"
-                />
-
-                <div className="flex items-center justify-between border-b border-dashed border-[#D8BC91]/70 pb-3.5">
-                  <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.22em] text-[#632D3B] uppercase">
-                    <Ticket className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Ek Safar Ka Ticket</span>
-                  </div>
-                  <span className="rounded-full bg-[#632D3B]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#632D3B]">
-                    WINDOW SEAT · 01
-                  </span>
-                </div>
-
-                <div className="my-4 grid grid-cols-2 gap-4 sm:my-5">
-                  <div>
-                    <span className="block text-[10px] tracking-[0.18em] text-[#6A5D63] uppercase">
-                      Kahan Se
-                    </span>
-                    <span className="mt-0.5 block font-serif text-2xl font-semibold text-[#29252A]">
-                      Hardik
-                    </span>
-                  </div>
-                  <div className="text-right">
-                    <span className="block text-[10px] tracking-[0.18em] text-[#6A5D63] uppercase">
-                      Kiske Naam
-                    </span>
-                    <span className="mt-0.5 block font-serif text-2xl font-semibold text-[#632D3B]">
-                      Anshika
-                    </span>
-                  </div>
-                </div>
-
-                <p className="font-hand text-xl leading-snug text-[#632D3B]">
-                  “Kuch shabd, kuch ehsaas, aur woh chhoti-chhoti baatein jo main aksar keh nahi
-                  paata...”
-                </p>
-
-                <div className="mt-4 flex items-center justify-between border-t border-dashed border-[#D8BC91]/70 pt-3.5 text-xs text-[#6A5D63] sm:mt-5 sm:pt-4">
-                  <span>Is ticket par tap karo</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-[#632D3B] transition-transform group-hover:translate-x-1">
-                    Andar chalo <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </div>
-            </button>
+            <RailwayTicket onBoard={onStartJourney} />
           </motion.div>
         </div>
       </div>
