@@ -65,14 +65,23 @@ export default function Page1Beginning({ onStartJourney }) {
             </motion.h1>
 
             <motion.p
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.28 }}
+              className="mt-4 font-hand text-2xl text-[#D8BC91] sm:text-3xl"
+            >
+              Naye saal ki dehleez par, meri Chamak Challo Aashi —
+            </motion.p>
+
+            <motion.p
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.35 }}
-              className="mt-4 max-w-xl text-base leading-relaxed text-[#FFF8F0]/88 sm:mt-5 sm:text-lg"
+              className="mt-2.5 max-w-xl text-base leading-relaxed text-[#FFF8F0]/88 sm:text-lg"
             >
               Bheed aur jaldi bhari shaamon mein kuch baatein hamesha adhoori reh jaati hain.
-              Isliye ek shaant sa kona banaya hai — aaraam se, ek-ek stop par, sirf kuch dil ki
-              baatein kehne ke liye.
+              Isliye ek shaant sa kona banaya hai — bilkul kisi personal diary ke pehle panne
+              ki tarah, sirf kuch dil ki baatein kehne ke liye.
             </motion.p>
 
             {/* Primary CTA & Music Prompt */}
@@ -97,6 +106,7 @@ export default function Page1Beginning({ onStartJourney }) {
               {!isPlaying && (
                 <button
                   type="button"
+                  data-audio-control="play"
                   onClick={togglePlay}
                   className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#FFF8F0]/30 bg-[#29252A]/50 px-5 py-3 text-xs font-medium tracking-wide text-[#FFF8F0]/90 backdrop-blur-sm transition-colors hover:border-[#D8BC91]/70 hover:text-[#D8BC91]"
                 >
@@ -178,10 +188,11 @@ export default function Page1Beginning({ onStartJourney }) {
         </div>
       </div>
 
-      {/* Bottom Whisper */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 pb-20 text-[11px] tracking-[0.16em] text-[#FFF8F0]/65 uppercase sm:px-8 sm:pb-8">
+      {/* Bottom Whisper — centered so bottom-left player & bottom-right Netlify badge stay clear */}
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-center gap-3 px-5 pb-20 text-center text-[11px] tracking-[0.16em] text-[#FFF8F0]/65 uppercase sm:px-8 sm:pb-8">
         <span>Koi jaldi nahi · Aaraam se padho</span>
-        <span>5 Shaant Stops</span>
+        <span aria-hidden="true" className="hidden opacity-45 sm:inline">•</span>
+        <span className="hidden sm:inline">5 Shaant Stops</span>
       </div>
     </div>
   );

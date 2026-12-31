@@ -3,7 +3,12 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Bookmark, BookOpen, Feather, Maximize2, Shuffle, X } from 'lucide-react';
 import PageShell from '../components/layout/PageShell';
-import { HARDIK_KAVITA, SHAYARI_CARDS, SHAYARI_CATEGORIES } from '../data/journeyData';
+import {
+  DIARY_PASSAGES,
+  HARDIK_KAVITA,
+  SHAYARI_CARDS,
+  SHAYARI_CATEGORIES,
+} from '../data/journeyData';
 import { useJourney } from '../context/JourneyContext';
 
 export default function Page3Shayari() {
@@ -53,6 +58,22 @@ export default function Page3Shayari() {
       title="Woh baatein jo shayari mein zyada sachchi lagti hain"
       subtitle="Original Hinglish shayari — dosti, masti bhari muskaan, shaam ke safar aur un unkahe ehsaason par jo seedhe dil se nikle hain."
     >
+      {/* Playful Affectionate Diary Intro */}
+      <motion.div
+        data-music-mode="reading"
+        initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="mb-10 max-w-2xl rounded-2xl border border-[#D8BC91]/45 bg-[#FFFDF9] px-6 py-5 shadow-xs"
+      >
+        <p className="text-[10px] font-semibold tracking-[0.22em] text-[#632D3B] uppercase">
+          {DIARY_PASSAGES.page3PlayfulNote.kicker}
+        </p>
+        <p className="mt-2 font-serif text-lg italic leading-relaxed text-[#29252A]/90 sm:text-xl">
+          {DIARY_PASSAGES.page3PlayfulNote.text}
+        </p>
+      </motion.div>
+
       {/* Mood Filter Bar + Random Line Button */}
       <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
         <div role="tablist" aria-label="Shayari ka mood chuno" className="flex flex-wrap gap-2">
@@ -249,6 +270,18 @@ export default function Page3Shayari() {
         <p className="mx-auto mt-2 max-w-lg text-sm text-[#6A5D63]">
           {HARDIK_KAVITA.subtitle}
         </p>
+
+        {/* Short Original Literary Prose Introduction to Hardik's Complete Poem */}
+        <div className="mx-auto mt-8 max-w-xl rounded-2xl border border-[#D8BC91]/45 bg-[#FFF8F0]/85 px-5 py-5 text-left sm:px-7">
+          <p className="mb-2.5 text-[10px] font-semibold tracking-[0.22em] text-[#632D3B] uppercase">
+            {DIARY_PASSAGES.beforeKavita.kicker}
+          </p>
+          <div className="space-y-3 font-serif text-base leading-[1.8] text-[#29252A]/88 sm:text-[1.08rem]">
+            {DIARY_PASSAGES.beforeKavita.paragraphs.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+        </div>
 
         <div className="mx-auto mt-10 max-w-2xl space-y-10">
           {HARDIK_KAVITA.parts.map((part, pIdx) => (

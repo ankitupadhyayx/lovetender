@@ -239,6 +239,86 @@ export const SHAYARI_CARDS = [
   },
 ];
 
+export const CLASSICAL_SHERS = {
+  momin: {
+    contextLabel: 'Ek sher — Momin Khan Momin',
+    poet: 'Momin Khan Momin',
+    roman: [
+      'Tum mere paas hote ho goya,',
+      'Jab koi doosra nahi hota.',
+    ],
+    devanagari: [
+      'तुम मेरे पास होते हो गोया,',
+      'जब कोई दूसरा नहीं होता।',
+    ],
+    urdu: [
+      'تم مرے پاس ہوتے ہو گویا',
+      'جب کوئی دوسرا نہیں ہوتا',
+    ],
+  },
+  ghalib: {
+    contextLabel: 'Classical Urdu poetry — Mirza Ghalib',
+    poet: 'Mirza Ghalib',
+    roman: [
+      "Ishq par zor nahi hai ye woh aatish 'Ghalib',",
+      'Ki lagaaye na lage aur bujhaaye na bane.',
+    ],
+    devanagari: [
+      "इश्क़ पर ज़ोर नहीं है ये वो आतिश 'ग़ालिब',",
+      'कि लगाए न लगे और बुझाए न बने।',
+    ],
+    urdu: [
+      'عشق پر زور نہیں ہے یہ وہ آتش غالبؔ',
+      'کہ لگائے نہ لگے اور بجھائے نہ بنے',
+    ],
+  },
+};
+
+export const DIARY_PASSAGES = {
+  page2Intro: {
+    kicker: 'Diary Ka Pehla Panna · Aashi Ke Naam',
+    text: 'Suno Aashi — kuch log zindagi mein kisi filmi entry ke saath nahi aate. Woh bas ek aam si shaam, kisi halki si hasi, aur do-chaar be-wajah baaton ke beech chupchaap jagah bana lete hain. Pata hai, tumhari maujoodgi ki sabse khoobsurat baat kya hai? Jab bheed khatam ho jaati hai aur metro ke shor ke baad ghar aakar chupchaap baitho, tab bhi woh chhoti-chhoti baatein apne saath rehti hain — bilkul waise hi, jaise abhi paas hi baithi ho, Betu.',
+    whisper: '— bina bade shor ke, bas dil ki ek seedhi si baat',
+  },
+  page3PlayfulNote: {
+    kicker: 'Aashi Ki Saadgi · Chamak Challo',
+    text: 'Dekho Betu, main koi bahut accha shaayar nahi hoon. Bas itna pata hai ki jab insaan kisi ki chhoti-chhoti baaton ko yaad rakhne lage, toh uski diary ke aakhiri panne apne-aap shayari ban jaate hain. Thodi masti, thodi taarif, aur thoda sa woh sab jo saamne kehne par tum bas “Nahi... Nahi...” keh kar hans deti ho.',
+  },
+  beforeKavita: {
+    kicker: 'Kavita Se Pehle · Kuch Seedhi Baatein',
+    paragraphs: [
+      'Sach kahun, Aashi? Hum sabke paas aise log bahut kam hote hain jinke saamne humein kuch banne ki zaroorat nahi padti. Na zyada smart banne ka natak, na har baat par perfect lagne ki koshish. Bas chai, shaam ki dhoop, aadhi-adhoori kahaniyan, aur woh chhoti si galti-se-nikli muskaan.',
+      'Yeh jo aage kuch lines hain na, inmein na koi bojh hai aur na kisi kitaab se udhaar liya hua lafz. Yeh bilkul waisi hi kachchi, imaandar aur seedhi hain, jaise main tumhare saamne baithkar bina ruke bol raha hoon. Toh aaraam se padhna, meri Chamak Challo...',
+    ],
+  },
+  afterLetter:
+    'Hum perfect nahi hain, Betu — shayad kabhi honge bhi nahi. Par kuch rishte itne sachche hote hain ki unhe bas apni diary mein mehfooz rakh lene ka mann karta hai.',
+};
+
+export const LITERARY_NOTES = [
+  {
+    id: 'momin',
+    label: 'Ek sher — Momin Khan Momin',
+    note: '“Tum mere paas hote ho goya...” — Station 02 par quote kiya gaya.',
+    sourceLabel: 'Rekhta Archive',
+    url: 'https://www.rekhta.org/poets/momin-khan-momin',
+  },
+  {
+    id: 'ghalib',
+    label: 'Classical Urdu poetry — Mirza Ghalib',
+    note: '“Ishq par zor nahi hai...” — Final confession se theek pehle quote kiya gaya.',
+    sourceLabel: 'Rekhta Archive',
+    url: 'https://www.rekhta.org/poets/mirza-ghalib',
+  },
+  {
+    id: 'musafir',
+    label: 'Literary inspiration — Musafir Cafe, Divya Prakash Dubey',
+    note: 'Sirf storytelling ke lehje aur rozmarra ki imaandaari se prerit (koi passage copy nahi kiya gaya).',
+    sourceLabel: 'Author Reference',
+    url: 'https://en.wikipedia.org/wiki/Divya_Prakash_Dubey',
+  },
+];
+
 export const HARDIK_KAVITA = {
   kicker: 'Hardik Ke Apne Alfaaz',
   title: 'Dil Ki Kavita — Tumhare Naam',
@@ -283,29 +363,20 @@ export const LETTER_CONTENT = {
   signature: 'Dil se, hamesha — Hardik',
 };
 
-export const QUESTION_RESPONSES = [
-  {
-    id: 'warmth',
-    label: 'Mere dil mein bhi kuch halka aur pyaara sa hai — baat karte hain',
-    sublabel: 'Koi jaldi nahi, apne hisaab se dheere-dheere samajhte hain',
-    closingTitle: 'Toh phir aaraam se, saath chal kar baat karte hain.',
-    closingMessage:
-      'Tumhari yeh baat mere liye bahut zyada mayne rakhti hai. Jab bhi tumhara mann ho kisi shaant park walk ya ek aur metro ride ka, hum bina kisi jaldi ke bas sachchi aur pyaari si baat kar sakte hain.',
-  },
-  {
-    id: 'time',
-    label: 'Mujhe thoda waqt chahiye sochne ke liye, par sach kehna achha laga',
-    sublabel: 'Poori shanti aur azaadi ke saath apna waqt lena',
-    closingTitle: 'Jitna waqt chahiye, utna lo.',
-    closingMessage:
-      'Har shabd ko khule dil se padhne ke liye dil se shukriya. Hamare beech kuch bhi ajeeb nahi hoga — bas ab meri taraf se koi baat chhupi nahi hai. Tum poora waqt aur sukoon lo, main hamesha tumhara shukraguzaar rahunga.',
-  },
-  {
-    id: 'friendship',
-    label: 'Hamari dosti mere liye bahut keemti hai, aur main sach kehna chahti hoon',
-    sublabel: 'Saaf baat aur ek-doosre ke sammaan ke saath',
-    closingTitle: 'Tumhari imaandaari mere liye hamesha sabse upar rahegi.',
-    closingMessage:
-      'Jo sach mein mehsoos hua woh mujhse share karne ke liye shukriya. Kisi par kisi ehsaas ka bojh nahi hota — sirf sach aur izzat zaroori hai, aur tumne woh bahut pyaar se diya. Hamari dosti aur tumhara sammaan hamesha waise hi bana rahega.',
-  },
-];
+export const FINAL_QUESTION_COPY = {
+  heading: 'Aashi, ek baat poochun? 🥺',
+  question: 'Tum bhi mujhse pyaar karti ho? ❤️',
+  supporting: 'Sach sach batana... tumhara jawab mere liye khaas hai.',
+  yesLabel: 'Haan! ❤️',
+  noLabel: 'Nahi... 🙈',
+  messageLabel: 'Kuch aur kehna chahti ho? (Optional)',
+  messagePlaceholder: 'Agar dil mein kuch aur ho toh yahan likh sakti ho...',
+  submitLabel: 'Send My Answer ❤️',
+  submittingLabel: 'Sending...',
+  successHeading: 'Your little answer has reached me. ❤️',
+  failureMessage: 'Oops! Message send nahi ho paaya. Please try again.',
+  yesFollowUp:
+    'Shukriya, Aashi. Koi jaldi nahi — jab bhi mann kare, hum aaraam se baithkar aage ki baat karenge.',
+  noFollowUp:
+    'Sach kehne ke liye dil se shukriya, Aashi. Tumhari imaandaari aur hamari dosti hamesha mere liye bahut keemti rahegi — bina kisi jhijhak ya bojh ke.',
+};

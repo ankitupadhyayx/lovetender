@@ -5,7 +5,7 @@ import { ArrowRight, MailOpen, RotateCcw } from 'lucide-react';
 import PageShell from '../components/layout/PageShell';
 import PlaceholderSlot from '../components/ui/PlaceholderSlot';
 import ResponsivePhoto from '../components/ui/ResponsivePhoto';
-import { LETTER_CONTENT } from '../data/journeyData';
+import { DIARY_PASSAGES, LETTER_CONTENT } from '../data/journeyData';
 import { UNSPLASH_MEDIA } from '../data/unsplashMedia';
 
 export default function Page4Letter() {
@@ -203,6 +203,9 @@ export default function Page4Letter() {
                 </p>
                 <p className="mt-4 font-hand text-3xl font-semibold text-[#632D3B]">
                   {LETTER_CONTENT.signature}
+                </p>
+                <p className="mt-5 max-w-xl font-serif text-base italic leading-relaxed text-[#6A5D63]">
+                  {DIARY_PASSAGES.afterLetter}
                 </p>
               </div>
             </motion.article>

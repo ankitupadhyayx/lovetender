@@ -6,7 +6,14 @@ import PageShell from '../components/layout/PageShell';
 import EditorialImage from '../components/ui/EditorialImage';
 import PlaceholderSlot from '../components/ui/PlaceholderSlot';
 import FlipPolaroid from '../components/ui/FlipPolaroid';
-import { LITTLE_HABIT_TAGS, OBSERVATIONS, POLAROID_CARDS } from '../data/journeyData';
+import ClassicalSher from '../components/ui/ClassicalSher';
+import {
+  CLASSICAL_SHERS,
+  DIARY_PASSAGES,
+  LITTLE_HABIT_TAGS,
+  OBSERVATIONS,
+  POLAROID_CARDS,
+} from '../data/journeyData';
 import { UNSPLASH_MEDIA } from '../data/unsplashMedia';
 
 export default function Page2LittleThings() {
@@ -31,6 +38,30 @@ export default function Page2LittleThings() {
       title="Woh chhoti details jo dil mein reh gayin"
       subtitle="Zyadatar koi ek badi baat yaad nahi rehti. Yaad rehti hai beech baat mein aayi woh hasi, woh shaam ki walk, aur kisi ke saath hone ka halka sa sukoon."
     >
+      {/* Authentic Classical Sher — Momin Khan Momin + Personal Diary Intro */}
+      <div className="mb-14 space-y-8 sm:mb-16">
+        <ClassicalSher sher={CLASSICAL_SHERS.momin} musicMode="poetry" />
+
+        <motion.div
+          data-music-mode="reading"
+          initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.7 }}
+          className="mx-auto max-w-2xl border-l-2 border-[#D8BC91] pl-5 sm:pl-7"
+        >
+          <p className="text-[10px] font-semibold tracking-[0.22em] text-[#632D3B] uppercase">
+            {DIARY_PASSAGES.page2Intro.kicker}
+          </p>
+          <p className="mt-3 font-serif text-xl leading-[1.75] text-[#29252A] sm:text-[1.35rem]">
+            {DIARY_PASSAGES.page2Intro.text}
+          </p>
+          <p className="mt-3 font-hand text-xl text-[#632D3B]">
+            {DIARY_PASSAGES.page2Intro.whisper}
+          </p>
+        </motion.div>
+      </div>
+
       {/* Editorial Narrative Grid: Observations + Parallax Train Window */}
       <section
         ref={parallaxRef}

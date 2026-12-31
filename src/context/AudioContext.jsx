@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import { musicEngine } from '../audio/MusicEngine';
 import {
   AUDIO_PREFS_STORAGE_KEY,
+  DEFAULT_EQ_PRESET_ID,
   DEFAULT_PREFERRED_VOLUME,
   MUSIC_TRACKS,
   ROUTE_MUSIC_MAP,
@@ -10,7 +11,14 @@ import {
 function loadAudioPrefs() {
   try {
     const raw = localStorage.getItem(AUDIO_PREFS_STORAGE_KEY);
-    if (!raw) return { preferredVolume: DEFAULT_PREFERRED_VOLUME, isMuted: false };
+    if (!raw) {
+      return {
+        preferredVolume: DEFAULT_PREFERRED_VOLUME,
+        isMuted: false,
+        eqPresetId: DEFAULT_EQ_PRESET_ID,
+        bassTrimDb: 0,
+      };
+    }
     const parsed = JSON.parse(raw);
     return {
       preferredVolume:
@@ -18,9 +26,19 @@ function loadAudioPrefs() {
           ? Math.min(1, Math.max(0, parsed.preferredVolume))
           : DEFAULT_PREFERRED_VOLUME,
       isMuted: Boolean(parsed.isMuted),
+      eqPresetId: typeof parsed.eqPresetId === 'string' ? parsed.eqPresetId : DEFAULT_EQ_PRESET_ID,
+      bassTrimDb:
+        typeof parsed.bassTrimDb === 'number'
+          ? Math.min(6, Math.max(-3, parsed.bassTrimDb))
+          : 0,
     };
   } catch {
-    return { preferredVolume: DEFAULT_PREFERRED_VOLUME, isMuted: false };
+    return {
+      preferredVolume: DEFAULT_PREFERRED_VOLUME,
+      isMuted: false,
+      eqPresetId: DEFAULT_EQ_PRESET_ID,
+      bassTrimDb: 0,
+    };
   }
 }
 
@@ -30,17 +48,18 @@ export function AudioProvider({ children }) {
   const [snapshot, setSnapshot] = useState(() => musicEngine.getSnapshot());
   const [playerExpanded, setPlayerExpanded] = useState(false);
 
-  // Hydrate persisted user volume & mute preferences once into singleton engine
+  // Hydrate preferences, subscribe to singleton engine, and attempt immediate autoplay
   useEffect(() => {
     const prefs = loadAudioPrefs();
     musicEngine.setPreferences(prefs);
     const unsubscribe = musicEngine.subscribe(setSnapshot);
+    musicEngine.attemptAutoplay();
     return () => {
       unsubscribe();
     };
   }, []);
 
-  // Persist user volume & mute preferences across navigation and sessions
+  // Persist user preferences across navigation and sessions
   useEffect(() => {
     try {
       localStorage.setItem(
@@ -48,12 +67,14 @@ export function AudioProvider({ children }) {
         JSON.stringify({
           preferredVolume: snapshot.preferredVolume,
           isMuted: snapshot.isMuted,
+          eqPresetId: snapshot.eqPresetId,
+          bassTrimDb: snapshot.bassTrimDb,
         })
       );
     } catch {
       // Ignore storage quota errors
     }
-  }, [snapshot.preferredVolume, snapshot.isMuted]);
+  }, [snapshot.preferredVolume, snapshot.isMuted, snapshot.eqPresetId, snapshot.bassTrimDb]);
 
   const syncRouteMusic = useCallback((pathname) => {
     const mapping = ROUTE_MUSIC_MAP[pathname] || ROUTE_MUSIC_MAP['/'];
@@ -64,7 +85,7 @@ export function AudioProvider({ children }) {
 
   const triggerWelcomeStart = useCallback(() => {
     if (!musicEngine.hasUnlocked && !musicEngine.userPausedManually) {
-      musicEngine.unlockAndPlay(0, 'ambience');
+      musicEngine.unlockAndPlay(musicEngine.activeTrackIndex, musicEngine.mode);
     }
   }, []);
 
@@ -79,6 +100,9 @@ export function AudioProvider({ children }) {
   const seekTo = useCallback((sec) => musicEngine.seekTo(sec), []);
   const setVolume = useCallback((vol) => musicEngine.setVolume(vol), []);
   const toggleMute = useCallback(() => musicEngine.toggleMute(), []);
+  const setEqPreset = useCallback((id) => musicEngine.setEqPreset(id), []);
+  const setBassTrimDb = useCallback((db) => musicEngine.setBassTrimDb(db), []);
+  const getFrequencyLevels = useCallback((count) => musicEngine.getFrequencyLevels(count), []);
 
   return (
     <AudioContext.Provider
@@ -96,6 +120,9 @@ export function AudioProvider({ children }) {
         seekTo,
         setVolume,
         toggleMute,
+        setEqPreset,
+        setBassTrimDb,
+        getFrequencyLevels,
       }}
     >
       {children}
