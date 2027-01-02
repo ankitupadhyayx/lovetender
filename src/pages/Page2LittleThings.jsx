@@ -15,6 +15,7 @@ import {
   POLAROID_CARDS,
 } from '../data/journeyData';
 import { UNSPLASH_MEDIA } from '../data/unsplashMedia';
+import { NAMES } from '../config/names';
 
 export default function Page2LittleThings() {
   const prefersReduced = useReducedMotion();
@@ -66,7 +67,7 @@ export default function Page2LittleThings() {
       <section
         ref={parallaxRef}
         data-music-mode="reading"
-        aria-label="Anshika ke baare mein chhoti baatein"
+        aria-label={`${NAMES.recipient} ke baare mein chhoti baatein`}
         className="grid gap-10 lg:grid-cols-12 lg:gap-12"
       >
         {/* Left Column: Staggered Story Cards */}
@@ -164,7 +165,7 @@ export default function Page2LittleThings() {
           </span>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2.5" role="tablist" aria-label="Anshika ki chhoti aadatein">
+        <div className="mt-6 flex flex-wrap gap-2.5" role="tablist" aria-label={`${NAMES.recipient} ki chhoti aadatein`}>
           {LITTLE_HABIT_TAGS.map((habit) => {
             const selected = habit.id === activeHabitId;
             return (
@@ -221,7 +222,7 @@ export default function Page2LittleThings() {
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#6A5D63] sm:text-base">
             Kisi bhi polaroid par tap karke peechhe ka note padho — aur wahan woh jagah bhi
-            rakhi hai jahan Hardik tum dono ke asli metro stations, park walks aur photos laga
+            rakhi hai jahan {NAMES.sender} tum dono ke asli metro stations, park walks aur photos laga
             sakta hai.
           </p>
         </div>

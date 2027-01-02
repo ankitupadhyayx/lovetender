@@ -1,3 +1,5 @@
+import { formatRecipientDisplay, NAMES } from '../config/names';
+
 export const STATIONS = [
   {
     id: 1,
@@ -67,7 +69,7 @@ export const OBSERVATIONS = [
     hindiAccent: 'Thodi si zidd, aur dher saari hasi',
     body: 'Hamari dosti ki sabse mazedaar baat yeh hai ki tum kitni seriously mana karti ho — aur agle hi second ek chhoti si smile tumhe pakda deti hai. Halka sa bhi chhed do toh poori debate shuru ho jaati hai, aur sach kahun toh un debates mein haarne ka bhi apna hi maza hai.',
     handNote: 'Placeholder: Yahan apni koi favourite nok-jhok ya inside joke likh sakte ho.',
-    placeholderText: '[Personal Placeholder: Yahan Anshika ki koi specific funny aadat ya tum dono ka koi inside joke daalo]',
+    placeholderText: `[Personal Placeholder: Yahan ${NAMES.recipient} ki koi specific funny aadat ya tum dono ka koi inside joke daalo]`,
     tag: 'Dosti Wali Masti',
   },
   {
@@ -123,7 +125,7 @@ export const POLAROID_CARDS = [
     backTitle: 'Tumhari Asli Photo Ki Jagah',
     backNote: 'Yeh frame jaan-boojh kar khali rakha hai — sirf tumhari asli muskaan ki photo ke liye, kisi banawati yaad ke liye nahi.',
     placeholderLabel: 'Real Photo Placeholder',
-    placeholderText: '[Placeholder: Is image ko Anshika ki asli photo ya tumhari kisi genuine yaad se replace karo]',
+    placeholderText: `[Placeholder: Is image ko ${NAMES.recipient} ki asli photo ya tumhari kisi genuine yaad se replace karo]`,
     tiltClass: 'md:rotate-2 md:translate-y-4',
   },
 ];
@@ -152,7 +154,7 @@ export const LITTLE_HABIT_TAGS = [
   {
     id: 'real-inside-joke',
     pill: 'Tumhari Khaas Aadat [Edit]',
-    note: '[Personal Placeholder: Yahan Anshika ki koi specific funny aadat, catchphrase ya favourite snack likho.]',
+    note: `[Personal Placeholder: Yahan ${NAMES.recipient} ki koi specific funny aadat, catchphrase ya favourite snack likho.]`,
   },
 ];
 
@@ -167,7 +169,7 @@ export const SHAYARI_CARDS = [
     lines: [
       'Kuch log shor ban kar zindagi mein aate hain,',
       'Aur kuch log kisi shaant shaam ki tarah theher jaate hain;',
-      'Tumhare saath baith kar yeh samajh aaya, Anshika,',
+      `Tumhare saath baith kar yeh samajh aaya, ${NAMES.recipient},`,
       'Ki sabse gehri dosti woh hoti hai jisme alfaaz kam pad jaate hain.',
     ],
     marginNote: 'Un dinon ke liye jab bas tumhare saath chal lena hi kaafi tha.',
@@ -276,18 +278,18 @@ export const CLASSICAL_SHERS = {
 
 export const DIARY_PASSAGES = {
   page2Intro: {
-    kicker: 'Diary Ka Pehla Panna · Aashi Ke Naam',
-    text: 'Suno Aashi — kuch log zindagi mein kisi filmi entry ke saath nahi aate. Woh bas ek aam si shaam, kisi halki si hasi, aur do-chaar be-wajah baaton ke beech chupchaap jagah bana lete hain. Pata hai, tumhari maujoodgi ki sabse khoobsurat baat kya hai? Jab bheed khatam ho jaati hai aur metro ke shor ke baad ghar aakar chupchaap baitho, tab bhi woh chhoti-chhoti baatein apne saath rehti hain — bilkul waise hi, jaise abhi paas hi baithi ho, Betu.',
+    kicker: `Diary Ka Pehla Panna · ${NAMES.recipientNick} Ke Naam`,
+    text: `Suno ${NAMES.recipientNick} — kuch log zindagi mein kisi filmi entry ke saath nahi aate. Woh bas ek aam si shaam, kisi halki si hasi, aur do-chaar be-wajah baaton ke beech chupchaap jagah bana lete hain. Pata hai, tumhari maujoodgi ki sabse khoobsurat baat kya hai? Jab bheed khatam ho jaati hai aur metro ke shor ke baad ghar aakar chupchaap baitho, tab bhi woh chhoti-chhoti baatein apne saath rehti hain — bilkul waise hi, jaise abhi paas hi baithi ho, Betu.`,
     whisper: '— bina bade shor ke, bas dil ki ek seedhi si baat',
   },
   page3PlayfulNote: {
-    kicker: 'Aashi Ki Saadgi · Chamak Challo',
+    kicker: `${NAMES.recipientNick} Ki Saadgi · Chamak Challo`,
     text: 'Dekho Betu, main koi bahut accha shaayar nahi hoon. Bas itna pata hai ki jab insaan kisi ki chhoti-chhoti baaton ko yaad rakhne lage, toh uski diary ke aakhiri panne apne-aap shayari ban jaate hain. Thodi masti, thodi taarif, aur thoda sa woh sab jo saamne kehne par tum bas “Nahi... Nahi...” keh kar hans deti ho.',
   },
   beforeKavita: {
     kicker: 'Kavita Se Pehle · Kuch Seedhi Baatein',
     paragraphs: [
-      'Sach kahun, Aashi? Hum sabke paas aise log bahut kam hote hain jinke saamne humein kuch banne ki zaroorat nahi padti. Na zyada smart banne ka natak, na har baat par perfect lagne ki koshish. Bas chai, shaam ki dhoop, aadhi-adhoori kahaniyan, aur woh chhoti si galti-se-nikli muskaan.',
+      `Sach kahun, ${NAMES.recipientNick}? Hum sabke paas aise log bahut kam hote hain jinke saamne humein kuch banne ki zaroorat nahi padti. Na zyada smart banne ka natak, na har baat par perfect lagne ki koshish. Bas chai, shaam ki dhoop, aadhi-adhoori kahaniyan, aur woh chhoti si galti-se-nikli muskaan.`,
       'Yeh jo aage kuch lines hain na, inmein na koi bojh hai aur na kisi kitaab se udhaar liya hua lafz. Yeh bilkul waisi hi kachchi, imaandar aur seedhi hain, jaise main tumhare saamne baithkar bina ruke bol raha hoon. Toh aaraam se padhna, meri Chamak Challo...',
     ],
   },
@@ -319,10 +321,10 @@ export const LITERARY_NOTES = [
   },
 ];
 
-export const HARDIK_KAVITA = {
-  kicker: 'Hardik Ke Apne Alfaaz',
+export const PERSONAL_KAVITA = {
+  kicker: `${NAMES.sender} Ke Apne Alfaaz`,
   title: 'Dil Ki Kavita — Tumhare Naam',
-  subtitle: 'Yeh panktiyan seedhe Hardik ke dil se nikli hain, bina kisi badlaav ke.',
+  subtitle: `Yeh panktiyan seedhe ${NAMES.sender} ke dil se nikli hain, bina kisi badlaav ke.`,
   parts: [
     {
       id: 'part-3',
@@ -344,14 +346,14 @@ export const HARDIK_KAVITA = {
       ],
     },
   ],
-  confessionLine: '"Main pyaar karta hoon tumse, Aashi... Shayad bahut zyada!" ❤️',
-  attribution: '— Hardik ki apni shayari, sirf tumhare liye',
+  confessionLine: `"Main pyaar karta hoon tumse, ${NAMES.recipientNick}... Shayad bahut zyada!" ❤️`,
+  attribution: `— ${NAMES.sender} ki apni shayari, sirf tumhare liye`,
   buttonLabel: 'One Last Surprise... ✨',
 };
 
 export const LETTER_CONTENT = {
-  salutation: 'Meri pyaari Anshika (Aashi),',
-  dateLabel: 'Sukoon se likha hua · Hardik ki taraf se',
+  salutation: `Meri pyaari ${formatRecipientDisplay()},`,
+  dateLabel: `Sukoon se likha hua · ${NAMES.sender} ki taraf se`,
   paragraphs: [
     'Maine sau tareeke soche ki yeh sab tumhe saamne se bol doon. Har baar jab hum kisi park mein baithte ya metro ka intezaar karte, khud se kehta ki shayad aaj seedhe dil ki baat keh dunga. Par har baar woh pal nikal jaata — shayad isliye kyunki jab koi cheez sach mein mayne rakhti hai toh mere alfaaz kam pad jaate hain, aur shayad isliye bhi kyunki main tumhari woh hansi aur comfort kabhi bhaari nahi karna chahta tha.',
     'Sabse pehle ek baat saaf aur seedhe dil se kehni thi: shuruaat mein main tumhe kuch jagah galat samajh baitha tha, aur shayad mere kuch shabd waisa sammaan aur apnapan nahi dikha paaye jo tum deserve karti thi. [Personal Placeholder: Agar chaaho toh yahan uss specific baat ya galti ka zikr short mein kar sakte ho jiske liye maafi maangni hai.] Peechhe mudkar dekhun toh uss baat ke liye main sach mein maafi maangta hoon. Jab maine tumhe asal mein jaana, tab samajh aaya ki tum dil ki kitni saaf, samajhdaar aur sachchi insaan ho.',
@@ -360,11 +362,11 @@ export const LETTER_CONTENT = {
     'Maine yeh sab yahan isliye nahi likha ki tumpar koi pressure daalun ya tumse turant koi jawab maangun. Tumhe poori azaadi, waqt aur sammaan milna chahiye. Bas main ek aur mausam yeh jhooth bolkar nahi guzaarna chahta tha ki yeh ehsaas mere dil mein hain hi nahi.',
   ],
   closingLine: 'Tum jo bhi mehsoos karo, tumse milna aur tumhe jaanna hamesha mere liye bahut khaas rahega.',
-  signature: 'Dil se, hamesha — Hardik',
+  signature: `Dil se, hamesha — ${NAMES.sender}`,
 };
 
 export const FINAL_QUESTION_COPY = {
-  heading: 'Aashi, ek baat poochun? 🥺',
+  heading: `${NAMES.recipientNick}, ek baat poochun? 🥺`,
   question: 'Tum bhi mujhse pyaar karti ho? ❤️',
   supporting: 'Sach sach batana... tumhara jawab mere liye khaas hai.',
   yesLabel: 'Haan! ❤️',
@@ -376,7 +378,7 @@ export const FINAL_QUESTION_COPY = {
   successHeading: 'Your little answer has reached me. ❤️',
   failureMessage: 'Oops! Message send nahi ho paaya. Please try again.',
   yesFollowUp:
-    'Shukriya, Aashi. Koi jaldi nahi — jab bhi mann kare, hum aaraam se baithkar aage ki baat karenge.',
+    `Shukriya, ${NAMES.recipientNick}. Koi jaldi nahi — jab bhi mann kare, hum aaraam se baithkar aage ki baat karenge.`,
   noFollowUp:
-    'Sach kehne ke liye dil se shukriya, Aashi. Tumhari imaandaari aur hamari dosti hamesha mere liye bahut keemti rahegi — bina kisi jhijhak ya bojh ke.',
+    `Sach kehne ke liye dil se shukriya, ${NAMES.recipientNick}. Tumhari imaandaari aur hamari dosti hamesha mere liye bahut keemti rahegi — bina kisi jhijhak ya bojh ke.`,
 };

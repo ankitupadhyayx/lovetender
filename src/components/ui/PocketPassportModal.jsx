@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Bookmark, Check, Stamp, TrainFront, X } from 'lucide-react';
 import { SHAYARI_CARDS, STATIONS } from '../../data/journeyData';
 import { useJourney } from '../../context/JourneyContext';
+import { NAMES } from '../../config/names';
 
 export default function PocketPassportModal() {
   const prefersReduced = useReducedMotion();
@@ -61,7 +62,7 @@ export default function PocketPassportModal() {
             </div>
 
             <h2 id="passport-modal-title" className="mt-1.5 font-serif text-3xl font-semibold text-[#29252A]">
-              Anshika Ke Station Stamps
+              {NAMES.recipient} Ke Station Stamps
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-[#6A5D63]">
               Is safar ke har stop par jaate hi tumhare ticket par ek chhota sa ink stamp lag

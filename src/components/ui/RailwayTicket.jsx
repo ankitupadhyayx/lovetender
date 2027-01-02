@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, TrainFront } from 'lucide-react';
+import { formatRecipientDisplay, NAMES } from '../../config/names';
 
 // Crisp deterministic barcode pattern (looks like real PRS/UTS railway ticket barcode)
 const BARCODE_BARS = [
@@ -100,7 +101,7 @@ export default function RailwayTicket({ onBoard }) {
               PNR No.
             </span>
             <span className="text-[11px] font-semibold tracking-[0.12em] text-[#FFF8F0]">
-              H4A-2027
+              {NAMES.pnrCode}
             </span>
           </div>
         </div>
@@ -114,10 +115,10 @@ export default function RailwayTicket({ onBoard }) {
                 From
               </span>
               <span className="block font-mono text-2xl font-bold tracking-wider text-[#29252A] sm:text-[1.75rem]">
-                HRD
+                {NAMES.senderCode}
               </span>
               <span className="block font-serif text-base font-medium text-[#6A5D63]">
-                Hardik
+                {NAMES.sender}
               </span>
             </div>
 
@@ -149,10 +150,10 @@ export default function RailwayTicket({ onBoard }) {
                 To
               </span>
               <span className="block font-mono text-2xl font-bold tracking-wider text-[#632D3B] sm:text-[1.75rem]">
-                ASH
+                {NAMES.recipientCode}
               </span>
               <span className="block font-serif text-sm font-medium text-[#632D3B] sm:text-base">
-                Aashi (Anshika)
+                {formatRecipientDisplay()}
               </span>
             </div>
           </div>
@@ -212,7 +213,7 @@ export default function RailwayTicket({ onBoard }) {
           <div className="flex flex-col gap-1">
             <TicketBarcode />
             <span className="font-mono text-[9px] tracking-[0.16em] text-[#6A5D63]">
-              NO. 0101-2027-H2A · NON-REFUNDABLE
+              NO. {NAMES.ticketSerial} · NON-REFUNDABLE
             </span>
           </div>
 

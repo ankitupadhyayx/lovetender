@@ -1,7 +1,8 @@
 import emailjs from '@emailjs/browser';
+import { NAMES } from '../config/names';
 
 export const RECIPIENT_EMAIL = 'Hardikupadhyayooo@gmail.com';
-export const EMAIL_SUBJECT = 'Aashi answered your special question ❤️';
+export const EMAIL_SUBJECT = `${NAMES.recipientNick} answered your special question ❤️`;
 export const SOURCE_PAGE = 'Final Surprise';
 export const MAX_MESSAGE_LENGTH = 1000;
 const THROTTLE_COOLDOWN_MS = 15000;
@@ -77,7 +78,7 @@ export function formatSubmissionTimestamp(date = new Date()) {
 }
 
 /**
- * Validates and delivers Aashi's final answer directly through EmailJS (@emailjs/browser).
+ * Validates and delivers the recipient's final answer directly through EmailJS (@emailjs/browser).
  * Never fakes success: resolves `{ ok: true }` ONLY when EmailJS confirms HTTP 200 acceptance.
  */
 export async function sendAnswerNotification({ answer, message = '', honeypot = '' }) {

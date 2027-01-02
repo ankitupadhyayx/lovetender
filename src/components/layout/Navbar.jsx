@@ -5,6 +5,7 @@ import { Menu, Music, Stamp, TrainFront, X } from 'lucide-react';
 import { STATIONS } from '../../data/journeyData';
 import { useAudio } from '../../context/AudioContext';
 import { useJourney } from '../../context/JourneyContext';
+import { NAMES } from '../../config/names';
 
 export default function Navbar() {
   const { pathname } = useLocation();
@@ -68,7 +69,7 @@ export default function Navbar() {
                 isPlatformHero ? 'text-[#D8BC91]/85' : 'text-[#6A5D63]'
               }`}
             >
-              Hardik · Anshika
+              {NAMES.sender} · {NAMES.recipient}
             </span>
           </div>
         </Link>

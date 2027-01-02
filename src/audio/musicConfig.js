@@ -1,4 +1,5 @@
 import { UNSPLASH_MEDIA } from '../data/unsplashMedia';
+import { NAMES } from '../config/names';
 
 export const MUSIC_TRACKS = [
   {
@@ -47,7 +48,7 @@ export const MUSIC_TRACKS = [
 export const ROUTE_MUSIC_MAP = {
   '/': { trackId: 'tum-ho-toh', defaultMode: 'ambience', label: 'Welcome' },
   '/little-things': { trackId: 'tum-ho-toh', defaultMode: 'ambience', label: 'Chhoti Baatein' },
-  '/kuch-alfaaz': { trackId: 'apna-bana-le', defaultMode: 'poetry', label: 'Aashi & Alfaaz' },
+  '/kuch-alfaaz': { trackId: 'apna-bana-le', defaultMode: 'poetry', label: `${NAMES.recipientNick} & Alfaaz` },
   '/jo-keh-nahi-paaya': { trackId: 'arz-kiya-hai', defaultMode: 'reading', label: 'Mera Khat' },
   '/just-one-question': { trackId: 'apna-bana-le', defaultMode: 'poetry', label: 'Aakhiri Surprise' },
 };

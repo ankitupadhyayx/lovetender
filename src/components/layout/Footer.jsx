@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import { STATIONS } from '../../data/journeyData';
 import { UNSPLASH_CREDITS } from '../../data/unsplashMedia';
+import { NAMES } from '../../config/names';
 
 export default function Footer() {
   const { pathname } = useLocation();
@@ -67,7 +68,7 @@ export default function Footer() {
               kehne ki aakhirkar himmat mil jaati hai.”
             </p>
             <p className="mt-3 text-xs tracking-wide text-[#6A5D63]">
-              Ek Chhota Sa Safar · Hardik Upadhyay ki taraf se, Anshika ke liye
+              Ek Chhota Sa Safar · {NAMES.senderFull} ki taraf se, {NAMES.recipient} ke liye
             </p>
           </div>
 

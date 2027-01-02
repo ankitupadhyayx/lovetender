@@ -1,6 +1,11 @@
-# Ek Chhota Sa Safar — Hardik & Aashi (Anshika)
+# Ek Chhota Sa Safar — Him & Her
 
 Five-page editorial romantic storytelling website built with **React**, **Vite**, **Tailwind CSS**, **Framer Motion**, **React Router**, **Lucide React**, **Web Audio API**, and **EmailJS** (`@emailjs/browser`).
+
+## Personalizing Names (Single File!)
+
+All sender and recipient names, nicknames, ticket station codes, PNR, and wax seal initials live in one file: **`src/config/names.js`**.
+Currently set to **`Him`** and **`Her`** — replace those values in `src/config/names.js` anytime to customize for another person in seconds.
 
 ## Running Locally
 
@@ -19,8 +24,8 @@ npm run build
 
 1. `/` — **The Beginning**: Twilight metro platform hero, boarding pass, animated sliding metro-door transition, and smart autoplay unlock.
 2. `/little-things` — **Chhoti Baatein, Gehre Ehsaas**: Momin Khan Momin's classical sher, diary intro, observations, pocket notes, and 3D flip polaroids.
-3. `/kuch-alfaaz` — **Kuch Alfaaz Tumhare Naam**: Hinglish shayari cards, focus reader, bookmarks, and Hardik's complete original poem (*Dil Ki Kavita*).
-4. `/jo-keh-nahi-paaya` — **Jo Kabhi Keh Nahi Paaya**: Wax-sealed cotton envelope opening into Hardik's personal letter.
+3. `/kuch-alfaaz` — **Kuch Alfaaz Tumhare Naam**: Hinglish shayari cards, focus reader, bookmarks, and complete original poem (*Dil Ki Kavita*).
+4. `/jo-keh-nahi-paaya` — **Jo Kabhi Keh Nahi Paaya**: Wax-sealed cotton envelope opening into the personal letter.
 5. `/just-one-question` — **Final Surprise**: Mirza Ghalib's classical sher leading into the minimal YES / NO final question screen with frontend-only **EmailJS** email delivery.
 
 ---
@@ -42,7 +47,7 @@ The final question sends notifications directly to **`Hardikupadhyayooo@gmail.co
    ```text
    {{subject}}
    ```
-   *(Sent as `"Aashi answered your special question ❤️"`)*
+   *(Sent as `"Her answered your special question ❤️"` — updates automatically from `src/config/names.js`)*
 4. Set the **Email Body** to include all variables sent by `src/services/emailService.js`:
    ```text
    Source Page: {{source_page}}

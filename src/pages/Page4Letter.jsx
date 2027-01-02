@@ -7,6 +7,7 @@ import PlaceholderSlot from '../components/ui/PlaceholderSlot';
 import ResponsivePhoto from '../components/ui/ResponsivePhoto';
 import { DIARY_PASSAGES, LETTER_CONTENT } from '../data/journeyData';
 import { UNSPLASH_MEDIA } from '../data/unsplashMedia';
+import { NAMES } from '../config/names';
 
 export default function Page4Letter() {
   const prefersReduced = useReducedMotion();
@@ -97,7 +98,7 @@ export default function Page4Letter() {
                 type="button"
                 onClick={handleOpenEnvelope}
                 data-cursor="interactive"
-                aria-label="Seal tod kar Hardik ka khat kholo"
+                aria-label={`Seal tod kar ${NAMES.sender} ka khat kholo`}
                 className="group relative w-full max-w-xl text-left focus-visible:outline-none"
                 style={{ perspective: '1000px' }}
               >
@@ -113,7 +114,7 @@ export default function Page4Letter() {
                     transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute top-6 right-8 left-8 h-28 rounded-t-xl border border-[#D8BC91]/60 bg-[#FFFDF9] px-5 py-4 shadow-sm"
                   >
-                    <p className="font-hand text-xl text-[#632D3B]">Meri pyaari Anshika (Aashi),</p>
+                    <p className="font-hand text-xl text-[#632D3B]">{LETTER_CONTENT.salutation}</p>
                   </motion.div>
 
                   {/* Envelope Top Triangular Flap */}
@@ -140,7 +141,9 @@ export default function Page4Letter() {
                     className="absolute top-20 left-1/2 z-20 -translate-x-1/2 sm:top-24"
                   >
                     <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#D8BC91]/70 bg-[#632D3B] text-[#FFF8F0] shadow-lg transition-transform duration-500 group-hover:scale-105">
-                      <span className="font-serif text-lg font-medium tracking-wider">H · A</span>
+                      <span className="font-serif text-lg font-medium tracking-wider">
+                        {NAMES.senderInitial} · {NAMES.recipientInitial}
+                      </span>
                     </div>
                   </motion.div>
 
@@ -149,7 +152,7 @@ export default function Page4Letter() {
                       Band Lifafe Mein Ek Baat
                     </span>
                     <h2 className="mt-2 font-serif text-3xl font-semibold text-[#29252A] sm:text-4xl">
-                      Anshika Ke Liye
+                      {NAMES.recipient} Ke Liye
                     </h2>
                     <p className="mt-2 font-hand text-2xl text-[#632D3B]">
                       Jo kabhi saamne se keh nahi paaya...

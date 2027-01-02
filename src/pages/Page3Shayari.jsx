@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Bookmark, BookOpen, Feather, Maximize2, Shuffle,
 import PageShell from '../components/layout/PageShell';
 import {
   DIARY_PASSAGES,
-  HARDIK_KAVITA,
+  PERSONAL_KAVITA,
   SHAYARI_CARDS,
   SHAYARI_CATEGORIES,
 } from '../data/journeyData';
@@ -241,10 +241,10 @@ export default function Page3Shayari() {
         </AnimatePresence>
       </motion.div>
 
-      {/* Featured Centerpiece: Hardik Ki Apni Shayari */}
+      {/* Featured Centerpiece: Personal Shayari */}
       <motion.section
         data-music-mode="poetry"
-        aria-labelledby="hardik-kavita-heading"
+        aria-labelledby="personal-kavita-heading"
         initial={prefersReduced ? false : { opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -258,20 +258,20 @@ export default function Page3Shayari() {
 
         <span className="inline-flex items-center gap-2 rounded-full border border-[#D8BC91]/75 bg-[#FFF8F0] px-4 py-1 text-[10px] font-semibold tracking-[0.24em] text-[#632D3B] uppercase">
           <Feather className="h-3 w-3 text-[#B59564]" aria-hidden="true" />
-          <span>{HARDIK_KAVITA.kicker}</span>
+          <span>{PERSONAL_KAVITA.kicker}</span>
         </span>
 
         <h2
-          id="hardik-kavita-heading"
+          id="personal-kavita-heading"
           className="mt-4 font-serif text-3xl font-semibold text-[#29252A] sm:text-5xl"
         >
-          {HARDIK_KAVITA.title}
+          {PERSONAL_KAVITA.title}
         </h2>
         <p className="mx-auto mt-2 max-w-lg text-sm text-[#6A5D63]">
-          {HARDIK_KAVITA.subtitle}
+          {PERSONAL_KAVITA.subtitle}
         </p>
 
-        {/* Short Original Literary Prose Introduction to Hardik's Complete Poem */}
+        {/* Short Original Literary Prose Introduction */}
         <div className="mx-auto mt-8 max-w-xl rounded-2xl border border-[#D8BC91]/45 bg-[#FFF8F0]/85 px-5 py-5 text-left sm:px-7">
           <p className="mb-2.5 text-[10px] font-semibold tracking-[0.22em] text-[#632D3B] uppercase">
             {DIARY_PASSAGES.beforeKavita.kicker}
@@ -284,7 +284,7 @@ export default function Page3Shayari() {
         </div>
 
         <div className="mx-auto mt-10 max-w-2xl space-y-10">
-          {HARDIK_KAVITA.parts.map((part, pIdx) => (
+          {PERSONAL_KAVITA.parts.map((part, pIdx) => (
             <div key={part.id} className="space-y-3">
               <div className="text-[11px] font-semibold tracking-[0.22em] text-[#B59564] uppercase">
                 {part.label}
@@ -316,7 +316,7 @@ export default function Page3Shayari() {
           ))}
         </div>
 
-        {/* Highlighted Bottom Confession Line from Hardik */}
+        {/* Highlighted Bottom Confession Line */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, scale: 0.97 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -325,10 +325,10 @@ export default function Page3Shayari() {
           className="mx-auto mt-12 max-w-xl rounded-2xl border border-[#D8BC91]/70 bg-[#FFF8F0] px-6 py-6"
         >
           <p className="font-serif text-2xl font-semibold leading-snug text-[#632D3B] sm:text-3xl">
-            {HARDIK_KAVITA.confessionLine}
+            {PERSONAL_KAVITA.confessionLine}
           </p>
           <p className="mt-2 font-hand text-xl text-[#6A5D63]">
-            {HARDIK_KAVITA.attribution}
+            {PERSONAL_KAVITA.attribution}
           </p>
         </motion.div>
 
@@ -338,7 +338,7 @@ export default function Page3Shayari() {
             to="/jo-keh-nahi-paaya"
             className="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#632D3B] px-8 py-3.5 text-sm font-semibold tracking-wide text-[#FFF8F0] shadow-md transition-all hover:bg-[#4A1F2B] hover:shadow-lg"
           >
-            <span>{HARDIK_KAVITA.buttonLabel}</span>
+            <span>{PERSONAL_KAVITA.buttonLabel}</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
           <span className="text-[11px] tracking-[0.14em] text-[#6A5D63] uppercase">

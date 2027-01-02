@@ -4,6 +4,7 @@ import { useAudio } from '../context/AudioContext';
 import ResponsivePhoto from '../components/ui/ResponsivePhoto';
 import RailwayTicket from '../components/ui/RailwayTicket';
 import { UNSPLASH_MEDIA } from '../data/unsplashMedia';
+import { NAMES } from '../config/names';
 
 export default function Page1Beginning({ onStartJourney }) {
   const prefersReduced = useReducedMotion();
@@ -50,7 +51,7 @@ export default function Page1Beginning({ onStartJourney }) {
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#D8BC91]" aria-hidden="true" />
               <span className="text-[11px] font-medium tracking-[0.22em] text-[#D8BC91] uppercase">
-                Platform 01 · Sirf Anshika Ke Liye
+                Platform 01 · Sirf {NAMES.recipient} Ke Liye
               </span>
             </motion.div>
 
@@ -71,7 +72,7 @@ export default function Page1Beginning({ onStartJourney }) {
               transition={{ duration: 0.75, delay: 0.28 }}
               className="mt-4 font-hand text-2xl text-[#D8BC91] sm:text-3xl"
             >
-              Naye saal ki dehleez par, meri Chamak Challo Aashi —
+              Naye saal ki dehleez par, meri Chamak Challo {NAMES.recipientNick} —
             </motion.p>
 
             <motion.p

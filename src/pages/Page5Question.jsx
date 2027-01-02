@@ -12,6 +12,7 @@ import {
 } from '../data/journeyData';
 import { UNSPLASH_MEDIA } from '../data/unsplashMedia';
 import { MAX_MESSAGE_LENGTH, sendAnswerNotification } from '../services/emailService';
+import { NAMES } from '../config/names';
 
 export default function Page5Question() {
   const prefersReduced = useReducedMotion();
@@ -60,7 +61,7 @@ export default function Page5Question() {
       return;
     }
 
-    // Release lock cleanly on failure so Aashi can retry with her answer & message preserved
+    // Release lock cleanly on failure so recipient can retry with answer & message preserved
     submitLockRef.current = false;
     setStatus('error');
 
@@ -209,13 +210,13 @@ export default function Page5Question() {
                 {/* Small Optional Textarea */}
                 <div className="text-left">
                   <label
-                    htmlFor="aashi-optional-message"
+                    htmlFor="recipient-optional-message"
                     className="mb-2 block text-xs font-medium text-[#6A5D63]"
                   >
                     {FINAL_QUESTION_COPY.messageLabel}
                   </label>
                   <textarea
-                    id="aashi-optional-message"
+                    id="recipient-optional-message"
                     rows={3}
                     maxLength={MAX_MESSAGE_LENGTH}
                     disabled={status === 'submitting'}
@@ -323,7 +324,7 @@ export default function Page5Question() {
         {/* Quiet Closing Credit & Understated Literary Notes */}
         <div className="mt-10 text-center">
           <p className="font-serif text-xs tracking-[0.2em] text-[#6A5D63] uppercase">
-            Hardik Upadhyay · Sirf Aashi Ke Liye
+            {NAMES.senderFull} · Sirf {NAMES.recipientNick} Ke Liye
           </p>
 
           <div className="mt-6 flex flex-col items-center">
